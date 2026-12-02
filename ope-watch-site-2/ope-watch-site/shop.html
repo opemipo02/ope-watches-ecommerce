@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ope Watch Shop Now</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+
+    <div class="container page-title">
+      <h1>Shop Your Luxury Wristwatches</h1>
+      <p>Discover our specially curated timepieces. Created for those who value timeless elegance.</p>
+      <hr class="gold-line">
+    </div>
+
+    <div class="container shop-layout">
+
+      <!-- FILTERS (checkbox lists are built by main.js) -->
+      <aside class="filters" id="filters" aria-label="Filters">
+        <div class="filters-head">
+          <h2>Filters</h2>
+          <button class="filter-close" id="filter-close" type="button" aria-label="Close filters">&times;</button>
+        </div>
+
+        <div id="filter-groups"></div>
+
+        <button class="clear-btn" id="clear-filters" type="button">Clear all filters</button>
+        <button class="btn-gold filter-apply" id="filter-apply" type="button">Show watches</button>
+      </aside>
+
+      <!-- Dark area behind the filter drawer on phones -->
+      <div class="filter-overlay" id="filter-overlay"></div>
+
+      <!-- PRODUCTS -->
+      <section>
+        <div class="shop-toolbar">
+          <p class="shop-count" id="shop-count" aria-live="polite"></p>
+
+          <button class="filter-toggle" id="filter-toggle" type="button">Filters</button>
+
+          <input type="search" id="shop-search" placeholder="Search watches" aria-label="Search watches">
+
+          <label class="sort-label">
+            Sort by
+            <select id="shop-sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name">Name: A - Z</option>
+              <option value="newest">Newest</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="shop-products"></div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

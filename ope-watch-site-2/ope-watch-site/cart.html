@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ope Watch Cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+
+    <div class="container page-title">
+      <h1>CART &amp; CHECKOUT</h1>
+      <hr class="gold-line">
+      <p>Review your items and complete your purchase</p>
+    </div>
+
+    <div class="container cart-layout" style="margin-top:30px;">
+
+      <!-- LEFT: items in the cart (filled in by main.js) -->
+      <section>
+        <h2 class="cart-heading">Shopping Cart</h2>
+        <div id="cart-items"></div>
+      </section>
+
+      <!-- RIGHT: summary + delivery address -->
+      <aside class="order-summary">
+        <h3>Order Summary</h3>
+
+        <div class="row">
+          <span>Subtotal</span>
+          <strong id="sum-subtotal">$0.00</strong>
+        </div>
+        <div class="row">
+          <span>Shipping</span>
+          <strong>Free - Standard Delivery</strong>
+        </div>
+        <div class="row">
+          <span>Tax (VAT 8%)</span>
+          <strong id="sum-vat">$0.00</strong>
+        </div>
+        <div class="row total">
+          <span>Total</span>
+          <strong id="sum-total">$0.00</strong>
+        </div>
+
+        <h4>Delivery Address</h4>
+
+        <form id="delivery-form" onsubmit="return false;">
+          <div class="form-grid">
+
+            <div class="field full">
+              <label for="fullname">Full Name</label>
+              <input type="text" id="fullname" name="fullname" placeholder="Your full name" autocomplete="name" required>
+            </div>
+
+            <div class="field full">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+234 800 000 0000" autocomplete="tel" required>
+            </div>
+
+            <div class="field full">
+              <label for="address">Address</label>
+              <input type="text" id="address" name="address" placeholder="House number and street" autocomplete="street-address" required>
+            </div>
+
+            <div class="field">
+              <label for="city">City</label>
+              <input type="text" id="city" name="city" placeholder="Akure" autocomplete="address-level2" required>
+            </div>
+
+            <div class="field">
+              <label for="postal">Postal Code</label>
+              <input type="text" id="postal" name="postal" placeholder="340001" autocomplete="postal-code">
+            </div>
+
+            <div class="field full">
+              <label for="country">Country</label>
+              <select id="country" name="country">
+                <option>Nigeria</option>
+                <option>United States</option>
+                <option>United Kingdom</option>
+                <option>Canada</option>
+              </select>
+            </div>
+
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" name="save"> Save this address for future orders
+          </label>
+        </form>
+
+        <button class="checkout-btn" id="checkout-btn" type="button">CHECKOUT &bull; PAY NOW</button>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <!-- PAYMENT POPUP: opens when the customer taps CHECKOUT -->
+  <div id="payment-popup" class="popup" role="dialog" aria-modal="true" aria-label="Choose how to pay">
+    <div class="popup-box">
+      <button class="close" type="button" aria-label="Close" onclick="closePopup('payment-popup')">&times;</button>
+
+      <!-- Step 1: choose payment option -->
+      <div id="pay-form-view">
+        <h2>Choose how to pay</h2>
+        <p class="pay-total" id="pay-total"></p>
+
+        <label class="pay-option selected">
+          <input type="radio" name="payment" id="pay-bank" value="bank" checked>
+          <span><strong>Bank Transfer</strong><small>Transfer to our account, then send proof on WhatsApp.</small></span>
+        </label>
+        <div class="pay-details" id="panel-bank">
+          <p><strong>Bank:</strong> <span id="bank-name"></span></p>
+          <p><strong>Account number:</strong> <span id="bank-number"></span> <button class="copy-btn" id="copy-number" type="button">Copy</button></p>
+          <p><strong>Account name:</strong> <span id="bank-account"></span></p>
+        </div>
+
+        <label class="pay-option" id="pod-option">
+          <input type="radio" name="payment" id="pay-pod" value="pod">
+          <span><strong>Pay on Delivery (Akure)</strong><small id="pod-note"></small></span>
+        </label>
+        <div class="pay-details" id="panel-pod" hidden>
+          <p>Our rider will collect payment when your watch arrives. We will call you to confirm before we deliver.</p>
+        </div>
+
+        <label class="pay-option">
+          <input type="radio" name="payment" id="pay-card" value="card">
+          <span><strong>Card Payment</strong><small>We send you a secure payment link on WhatsApp.</small></span>
+        </label>
+        <div class="pay-details" id="panel-card" hidden>
+          <p>After you confirm, tap the WhatsApp button. We will send you a secure link to pay with your card.</p>
+        </div>
+
+        <button class="checkout-btn" id="confirm-order" type="button">Confirm Order</button>
+        <button class="close-btn" type="button" onclick="closePopup('payment-popup')">Cancel</button>
+      </div>
+
+      <!-- Step 2: order placed -->
+      <div id="pay-success-view" hidden>
+        <h2>Order placed &#127881;</h2>
+        <p><strong id="success-order"></strong></p>
+        <p id="success-text"></p>
+        <a class="whatsapp-btn" id="whatsapp-link" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a>
+        <a class="whatsapp-btn" id="email-link" href="#" style="background:#000; color:#e8c97a;">Send order by email</a>
+        <button class="close-btn" type="button" onclick="closePopup('payment-popup')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
