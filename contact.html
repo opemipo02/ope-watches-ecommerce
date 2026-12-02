@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ope Watch ContactUs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+
+    <div class="container page-title">
+      <h1>CONTACT US</h1>
+      <p>We are here to assist you. Reach out with any questions, information about our timepieces, services or specially curated orders.</p>
+      <hr class="gold-line">
+    </div>
+
+    <div class="container contact-layout" style="margin-top:30px;">
+
+      <!-- LEFT: message form (sent to your email by main.js) -->
+      <div class="contact-card">
+        <h2>Send us A Message</h2>
+
+        <form id="contact-form" action="https://formsubmit.co/opemipolayiojuola@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New message from Ope.Watch website">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <!-- Spam trap: leave empty -->
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+          <div class="form-grid">
+            <div class="field full">
+              <label for="fullname">Full Name</label>
+              <input type="text" id="fullname" name="fullname" placeholder="Your full name" autocomplete="name" required>
+            </div>
+
+            <div class="field full">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+
+            <div class="field full">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Type your message here..." required></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-gold" style="width:100%; margin-top:16px;">Send Message</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </div>
+
+      <!-- RIGHT: details + map -->
+      <div>
+        <div class="contact-card">
+          <h3>Contact Details</h3>
+
+          <div class="contact-item">
+            <img src="address.jpg" alt="Address">
+            <div>Address <span>No 9, Nepa Road, Akure, Ondo State.</span></div>
+          </div>
+
+          <div class="contact-item">
+            <img src="phone.jpg" alt="Phone">
+            <div>Phone <span>08167276886</span></div>
+          </div>
+
+          <div class="contact-item">
+            <img src="email.jpg" alt="Email">
+            <div>Email <span>opemipolayiojuola@gmail.com</span></div>
+          </div>
+
+          <div class="contact-item">
+            <img src="whatsapp.jpg" alt="WhatsApp">
+            <div>Whatsapp <span>08167276886</span></div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h3>Our Location</h3>
+          <iframe class="map-frame" loading="lazy" title="Map of our shop"
+            src="https://www.google.com/maps?q=Awosika+Street,+Akure,+Ondo+State,+Nigeria&amp;output=embed"></iframe>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
