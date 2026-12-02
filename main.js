@@ -954,14 +954,17 @@ function initCartPage() {
    The form is sent to your Gmail through FormSubmit.
    If that fails, the visitor's own email app opens instead.
    ========================================================= */
+/* =========================================================
+   9. CONTACT PAGE: SEND MESSAGE TO EMAIL
+   ========================================================= */
 function initContactForm() {
-  const form = $("#contact-form");
+  const form = document.getElementById('contact-form');
   if (!form) return;
 
-  const status = $("#form-status");
-  const button = $("button[type='submit']", form);
+  const status = document.getElementById('form-status');
+  const button = form.querySelector("button[type='submit']");
 
-  form.addEventListener("submit", function (event) {
+  form.addEventListener('submit', async function (event) {
     event.preventDefault();
 
     if (!form.checkValidity()) {
@@ -969,50 +972,33 @@ function initContactForm() {
       return;
     }
 
-    const name = form.elements.fullname.value;
-    const email = form.elements.email.value;
-    const message = form.elements.message.value;
-
     button.disabled = true;
     button.textContent = "Sending...";
+    status.textContent = "Sending...";
     status.className = "form-status";
 
-    fetch("https://formsubmit.co/ajax/" + SITE.email, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        _subject: "New message from Ope.Watch website",
-        _captcha: "false",
-        _template: "table",
-        "Full Name": name,
-        "email": email,
-        "Message": message
-      })
-    })
-      .then(function (response) { return response.json(); })
-      .then(function (data) {
-        if (data.success !== true && data.success !== "true") throw new Error("not sent");
-
-        status.textContent = "Thank you! Your message has been sent. We will reply soon.";
-        status.className = "form-status ok";
-        form.reset();
-      })
-      .catch(function () {
-        status.textContent = "We could not send it automatically, so your email app is opening. Tap Send there.";
-        status.className = "form-status fail";
-
-        window.location.href = "mailto:" + SITE.email +
-          "?subject=" + encodeURIComponent("Message from " + name) +
-          "&body=" + encodeURIComponent(message + "\n\nFrom: " + name + " (" + email + ")");
-      })
-      .then(function () {
-        button.disabled = false;
-        button.textContent = "Send Message";
+    try {
+      const data = new FormData(form);
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
       });
+
+      if (!response.ok) throw new Error("not sent");
+
+      status.textContent = "Thank you! Your message has been sent. We will reply soon.";
+      status.className = "form-status ok";
+      form.reset();
+    } catch (error) {
+      status.textContent = "Oops! Could not send. Please try again or message us on WhatsApp.";
+      status.className = "form-status fail";
+    }
+
+    button.disabled = false;
+    button.textContent = "Send Message";
   });
 }
-
-
 /* =========================================================
    10. START EVERYTHING
    ========================================================= */
