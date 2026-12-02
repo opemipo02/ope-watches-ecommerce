@@ -1503,28 +1503,29 @@ img.img-missing {
     margin-right: auto;
   }
 }
-/* ===== ONLY CONTACT FORM - below "Send us a Message" ===== */
-#contact-form {
+/* ===== CONTACT FORM ONLY - matches id="contactForm" ===== */
+#contactForm {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  width: 100%;
 }
 
-#contact-form .form-group {
+#contactForm .form-group {
   display: flex;
   flex-direction: column;
   gap: 6px;
   text-align: left;
 }
 
-#contact-form label {
+#contactForm label {
   color: #d4af37;
   font-weight: bold;
   font-size: 15px;
 }
 
-#contact-form input,
-#contact-form textarea {
+#contactForm input,
+#contactForm textarea {
   width: 100%;
   box-sizing: border-box;
   background: #111;
@@ -1537,17 +1538,17 @@ img.img-missing {
   outline: none;
 }
 
-#contact-form input::placeholder,
-#contact-form textarea::placeholder {
+#contactForm input::placeholder,
+#contactForm textarea::placeholder {
   color: #aaa;
 }
 
-#contact-form textarea {
+#contactForm textarea {
   min-height: 130px;
   resize: vertical;
 }
 
-#contact-form button[type="submit"] {
+#contactForm button[type="submit"] {
   background: #d4af37;
   color: #000;
   border: none;
